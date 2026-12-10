@@ -688,12 +688,12 @@ function iniciarFinal() {
   const idFinal = escenaActual;
   if (finalAlcanzado >= 3) {
     const opciones = document.querySelector("#opciones");
-    const invitacion = "Para conocer el secreto completo de AURORA, podrías empezar una nueva partida en NovaSphere e investigar si hay una conexión con NorthBio. Tal vez las pistas de una empresa ayuden a entender lo que ocurre en la otra.";
+    const invitacion = "To learn AURORA's full secret, you could start a new game in NovaSphere and investigate whether there is a connection with NorthBio. Maybe the clues from one company help you understand what happens in the other.";
     opciones.innerHTML = `
       <aside class="sugerencia-final" aria-labelledby="titulo-rejugar">
-        <h3 id="titulo-rejugar">La verdad tiene otra perspectiva</h3>
+        <h3 id="titulo-rejugar">The truth has another perspective</h3>
         <p>${invitacion}</p>
-        <button type="button" class="primario" id="jugar-novasphere">Volver a jugar desde NovaSphere</button>
+        <button type="button" class="primario" id="jugar-novasphere">Play again from NovaSphere</button>
       </aside>
     ` + opciones.innerHTML;
     document.querySelector("#jugar-novasphere").addEventListener("click", function () {

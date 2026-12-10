@@ -364,64 +364,64 @@ export const pensamientos = [
     "id": "final1",
     "escena": "final1",
     "cuando": "siempre",
-    "emocion": "Duelo · Ausencia",
-    "texto": "Todavía hay momentos en que pienso que tengo que llamar a mamá. Después me acuerdo. Busqué seguridad en una respuesta que quería creer y tampoco encontré refugio ahí. Su enfermedad no fue una prueba que yo pudiera aprobar eligiendo la frase correcta. La extraño. No sé todavía cómo aprender a vivir con eso.",
+    "emocion": "Grief · Absence",
+    "texto": "There are still moments when I think I have to call mom. Then I remember. I looked for safety in an answer I wanted to believe, and I found no shelter there either. Her illness was not a test I could pass by choosing the right sentence. I miss her. I still do not know how to learn to live with that.",
     "audio": "./assets/sonido/Narracion_Annie_Natalia/final1.mp3"
   },
   {
     "id": "final2",
     "escena": "final2",
     "cuando": "siempre",
-    "emocion": "Duelo · Preguntas pendientes",
-    "texto": "Guardé silencio porque tenía miedo. Ahora las preguntas vuelven cuando la casa queda demasiado quieta. Puedo lamentar lo que no supe hacer sin convertir cada recuerdo de mamá en una acusación. Quiero recordarla también riéndose, no solamente esperando que yo resolviera algo.",
+    "emocion": "Grief · Unanswered Questions",
+    "texto": "I stayed silent because I was afraid. Now the questions come back when the house gets too quiet. I can regret what I did not know how to do without turning every memory of mom into an accusation. I want to remember her laughing too, not only waiting for me to solve something.",
     "audio": "./assets/sonido/Narracion_Annie_Natalia/final2.mp3"
   },
   {
     "id": "final3",
     "escena": "final3",
     "cuando": "siempre",
-    "emocion": "Miedo · Apego a la identidad",
-    "texto": "Intento pensar en algo sencillo: mi nombre, la voz de mamá, la mesa donde estudiaba. No entiendo lo que viene. Quisiera que esos recuerdos fueran un lugar al que pudiera volver. Annie. Me lo repito mientras todavía reconozco mi propia voz.",
+    "emocion": "Fear · Clinging to Identity",
+    "texto": "I try to think of something simple: my name, mom's voice, the table where I used to study. I do not understand what is coming. I wish those memories were a place I could go back to. Annie. I repeat it to myself while I still recognize my own voice.",
     "audio": "./assets/sonido/Narracion_Annie_Natalia/final3.mp3"
   },
   {
     "id": "final4",
     "escena": "final4",
     "cuando": "siempre",
-    "emocion": "Incertidumbre · Lucidez incompleta",
-    "texto": "Sé más que cuando entré y aun así hay un espacio que no consigo llenar. Ahora estoy dentro de la prueba. Quiero conservar algo que no puedan ordenar en un informe: cómo me siento, a quién extraño, por qué acepté aun teniendo miedo.",
+    "emocion": "Uncertainty · Incomplete Clarity",
+    "texto": "I know more than when I went in, and still there is a space I cannot fill. Now I am inside the test. I want to keep something they cannot sort into a report: how I feel, who I miss, why I accepted even though I was afraid.",
     "audio": "./assets/sonido/Narracion_Annie_Natalia/final4.mp3"
   },
   {
     "id": "final5",
     "escena": "final5",
     "cuando": "siempre",
-    "emocion": "Extrañeza · Persistencia del yo",
-    "texto": "Intento cerrar la mano. El metal se mueve y espero un contacto que no llega como antes. Me llamo Annie. Me gusta entender cómo funcionan las cosas; por primera vez no sé cómo funciona mi propio cuerpo. Quiero hablar con mamá. Ese deseo sigue acá. Todavía no sé qué significa que yo también siga.",
+    "emocion": "Strangeness · The Self Persists",
+    "texto": "I try to close my hand. The metal moves and I wait for a contact that does not come the way it used to. My name is Annie. I like understanding how things work; for the first time I do not know how my own body works. I want to talk to mom. That wish is still here. I still do not know what it means that I am still here too.",
     "audio": "./assets/sonido/Narracion_Annie_Natalia/final5.mp3"
   },
   {
     "id": "final6",
     "escena": "final6",
     "cuando": "siempre",
-    "emocion": "Duelo · Dignidad herida",
-    "texto": "Hay mañanas en que busco una explicación que vuelva soportable todo esto. No la encuentro. Decir que no fue lo que pude decidir con lo que sabía. La muerte de mamá no convierte mi cuerpo en una deuda que tendría que haber pagado. La casa está vacía. Yo todavía tengo que vivir en ella.",
+    "emocion": "Grief · Wounded Dignity",
+    "texto": "There are mornings when I look for an explanation that would make all of this bearable. I do not find one. Saying no was what I could decide with what I knew. Mom's death does not turn my body into a debt I should have paid. The house is empty. I still have to live in it.",
     "audio": "./assets/sonido/Narracion_Annie_Natalia/final6.mp3"
   },
   {
     "id": "final7",
     "escena": "final7",
     "cuando": "siempre",
-    "emocion": "Duelo · Verdad fragmentada",
-    "texto": "Ordeno los papeles y después los dejo como estaban. Hay cosas que puedo demostrar y una ausencia que ningún archivo explica. Quise proteger a mamá y también protegerme a mí. No quiero borrar ninguna de esas dos verdades mientras intento seguir.",
+    "emocion": "Grief · Fragmented Truth",
+    "texto": "I sort the papers and then leave them as they were. There are things I can prove and an absence no file explains. I wanted to protect mom and I also wanted to protect myself. I do not want to erase either of those two truths while I try to keep going.",
     "audio": "./assets/sonido/Narracion_Annie_Natalia/final7.mp3"
   },
   {
     "id": "final8",
     "escena": "final8",
     "cuando": "siempre",
-    "emocion": "Duelo · Identidad · Memoria",
-    "texto": "Conservé las pruebas. Conservé mi conciencia. Cuando cierro la puerta de casa, ninguna de esas certezas me abraza. Pienso en mamá como era antes de enfermar y en todo lo que todavía quiero contar de ella. Conocer la verdad no terminó mi historia. Ahora necesito encontrar cómo vivirla.",
+    "emocion": "Grief · Identity · Memory",
+    "texto": "I kept the evidence. I kept my consciousness. When I close the door of the house, none of those certainties holds me. I think of mom as she was before she got sick and of everything I still want to tell about her. Knowing the truth did not end my story. Now I need to find how to live it.",
     "audio": "./assets/sonido/Narracion_Annie_Natalia/final8.mp3"
   },
   {
