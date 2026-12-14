@@ -1,5 +1,6 @@
 import { escenas } from "./db/escenas.js";
 import { pensamientos } from "./db/pensamientos.js";
+import { finalesEn } from "./db/finales-en.js";
 import { iniciarAudio, prepararAudio, pausarAudio } from "./audio.js";
 
 const pantalla = document.querySelector("#pantalla");
@@ -716,6 +717,57 @@ function iniciarFinal() {
     mostrarEscena("introduccion");
     iniciarIntroduccion();
   });
+
+  // La traducción solo cambia el texto; las grabaciones disponibles están en español.
+  const traduccion = finalesEn[idFinal];
+  const escena = escenas.find(elemento => elemento.id === idFinal);
+  const pensamiento = elegirPensamiento(idFinal);
+  if (traduccion && escena && pensamiento) {
+    const botonIdioma = document.createElement("button");
+    botonIdioma.type = "button";
+    botonIdioma.className = "boton-menu";
+    botonIdioma.textContent = "Read this ending in English";
+    botonIdioma.setAttribute("aria-pressed", "false");
+    document.querySelector(".decision").prepend(botonIdioma);
+    const notaAudio = document.createElement("p");
+    notaAudio.textContent = "The voice recordings are in Spanish.";
+    notaAudio.hidden = true;
+    botonIdioma.insertAdjacentElement("afterend", notaAudio);
+    botonIdioma.addEventListener("click", function () {
+      const ingles = botonIdioma.getAttribute("aria-pressed") !== "true";
+      const textos = ingles ? traduccion.textos : escena.textos;
+      const idioma = ingles ? "en" : "es";
+      botonIdioma.setAttribute("aria-pressed", String(ingles));
+      botonIdioma.textContent = ingles ? "Leer este final en español" : "Read this ending in English";
+      notaAudio.hidden = !ingles;
+      document.querySelector("#titulo-escena").textContent = ingles ? traduccion.titulo : escena.titulo;
+      document.querySelector(".encabezado-escena p").textContent = ingles ? escena.ubicacion.replace("Epílogo", "Epilogue") : escena.ubicacion;
+      document.querySelector(".decision > .etiqueta").textContent = ingles ? "ENDING" : escena.etiqueta;
+      const texto = document.querySelector("#texto");
+      texto.replaceChildren(...textos.map(parrafo => {
+        const p = document.createElement("p");
+        p.textContent = parrafo;
+        return p;
+      }));
+      document.querySelector("#emocion-annie").textContent = ingles ? traduccion.emocion : pensamiento.emocion;
+      document.querySelector("#pensamiento-annie").textContent = ingles ? traduccion.pensamiento : pensamiento.texto;
+      for (const selector of ["#titulo-escena", "#texto", "#emocion-annie", "#pensamiento-annie", "#titulo-pensamiento", "#voz-interior > .etiqueta", "#volver", "#reiniciar", ".sugerencia-final"]) {
+        document.querySelector(selector)?.setAttribute("lang", idioma);
+      }
+      document.querySelector("#voz-interior > .etiqueta").textContent = ingles ? "ANNIE'S VOICE" : "LA VOZ DE ANNIE";
+      document.querySelector("#titulo-pensamiento").textContent = ingles ? "What I don't say out loud" : "Lo que no digo en voz alta";
+      volver.textContent = ingles ? "Back to the start" : "Volver al inicio";
+      reiniciar.textContent = ingles ? "Play again" : "Jugar otra vez";
+      const sugerencia = document.querySelector(".sugerencia-final");
+      if (sugerencia) {
+        sugerencia.querySelector("h3").textContent = ingles ? "Another side of the truth" : "La verdad tiene otra perspectiva";
+        sugerencia.querySelector("p").textContent = ingles
+          ? "To uncover AURORA's full secret, try starting a new game at NovaSphere and looking for a connection to NorthBio. Clues from one company might help explain what happens at the other."
+          : "Para conocer el secreto completo de AURORA, podrías empezar una nueva partida en NovaSphere e investigar si hay una conexión con NorthBio. Tal vez las pistas de una empresa ayuden a entender lo que ocurre en la otra.";
+        sugerencia.querySelector("button").textContent = ingles ? "Play again from NovaSphere" : "Volver a jugar desde NovaSphere";
+      }
+    });
+  }
 }
 
 const botonInicio = document.querySelector("#boton-inicio");
