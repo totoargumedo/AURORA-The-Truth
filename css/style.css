@@ -1,4 +1,4 @@
-/* Identidad visual y composición de AURORA. */
+/* Visual identity and composition of AURORA. */
 :root {
   --fondo: #0a1017;
   --panel: #101c27;
@@ -96,7 +96,7 @@ main {
   align-items: stretch;
 }
 
-/* El escenario mantiene 16:9 y muestra las imágenes completas. */
+/* The scene maintains a 16:9 aspect ratio and displays the full images. */
 .imagenes {
   position: relative;
   min-width: 0;
@@ -128,7 +128,7 @@ main {
   right: 8%;
 }
 
-/* Primer plano en los GIF de NorthBio; el final de NovaSphere conserva su encuadre. */
+/* Close-up in the NorthBio GIFs; the end of NovaSphere retains its framing. */
 .personaje.primer-plano {
   left: 0;
   width: 56%;
@@ -319,7 +319,7 @@ button:active {
   transform: translateY(1px);
 }
 
-/* El inicio conserva su composición tipográfica, sin cuadros de recursos vacíos. */
+/* The beginning maintains its typographic composition, without empty resource boxes. */
 .vista-inicio .contenido-escena {
   grid-template-columns: 1fr 1.1fr;
   gap: 45px;
@@ -400,7 +400,7 @@ footer {
   font-size: 11px;
 }
 
-/* Los dos efectos de interfaz se conservan: hover/foco y aparición de pantalla. */
+/* The two interface effects are preserved: hover/focus and screen appearance. */
 .vista {
   animation: aparecer 0.3s ease-out;
 }
@@ -490,7 +490,7 @@ footer {
   }
 }
 
-/* Controles permanentes de inicio y música de fondo. */
+/* Permanent controls for start and background music. */
 .cabecera nav {
   display: flex;
   gap: 8px;
@@ -503,7 +503,7 @@ footer {
   }
 }
 
-/* Oculta los recursos y controles que no corresponden a la escena. */
+/* Hides the resources and controls that do not belong to the scene. */
 [hidden] {
   display: none !important;
 }
@@ -569,7 +569,7 @@ footer {
   }
 }
 
-/* La voz interior se integra al panel narrativo y conserva el flujo de lectura. */
+/* The inner voice integrates into the narrative panel and maintains the flow of reading. */
 .voz-interior {
   margin: 6px 0 24px;
   padding: 20px;

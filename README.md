@@ -1,101 +1,101 @@
 # AURORA: The Truth
 
-**Versión final del Sprint 5 · 18 de noviembre de 2026.**
+**Sprint 5 Final Version · November 18, 2026.**
 
-Aventura narrativa de ciencia ficción, misterio y decisiones, ambientada en Canadá en un futuro cercano. Annie necesita conseguir trabajo para acompañar el tratamiento de su madre. Su búsqueda la lleva a NovaSphere y NorthBio, dos empresas cuyas investigaciones esconden una conexión con el proyecto AURORA.
+A narrative science fiction, mystery, and choice-driven adventure set in Canada in the near future. Annie needs to find a job to support her mother's treatment. Her search leads her to NovaSphere and NorthBio, two companies whose research hides a connection to the AURORA project.
 
-**[Jugar en GitHub Pages](https://valentino-carribale.github.io/AURORA-The-Truth/)** · [Repositorio](https://github.com/Valentino-Carribale/AURORA-The-Truth)
+**[Play on GitHub Pages](https://valentino-carribale.github.io/AURORA-The-Truth/)** · [Repository](https://github.com/Valentino-Carribale/AURORA-The-Truth)
 
-## Cómo jugar
+## How to Play
 
-1. Elegí **Comenzar**. En la introducción podés reproducir la cinemática con los controles del video y después pulsar **Continuar**.
-2. Durante la historia, toda la interacción está en el **panel derecho**. En pantallas pequeñas, el panel se ubica debajo de la escena.
-3. Leé los textos y los pensamientos de Annie, o usá **Reproducir narrador** y **Reproducir voz de Annie** para escucharlos. Los mismos botones permiten pausar, reanudar y repetir.
-4. Avanzá con **Continuar** y elegí qué hace Annie mediante los botones de decisión. Las elecciones determinan las pruebas que conserva, lo que comprende y el desenlace.
-5. Al terminar un recorrido de NorthBio, una invitación sugiere investigar la conexión con la otra empresa y **volver a jugar desde NovaSphere**, sin mostrar puntajes ni variables internas. La nueva partida reinicia las variables y permite conectar las pistas de ambas empresas.
+1. Click **Start**. In the introduction, you can play the cutscene using the video controls and then click **Continue**.
+2. During the story, all interaction takes place in the **right panel**. On smaller screens, the panel is placed below the scene.
+3. Read Annie's texts and thoughts, or use **Play narrator** and **Play Annie's voice** to listen to them. The same buttons allow you to pause, resume, and replay.
+4. Advance with **Continue** and choose what Annie does using the decision buttons. Your choices determine the evidence she keeps, what she understands, and the ending.
+5. Upon finishing a NorthBio playthrough, an invitation suggests investigating the connection with the other company and **Play again from NovaSphere**, without showing scores or internal variables. The new playthrough resets the variables and lets you connect the clues from both companies.
 
-Las voces comienzan cuando las activás. No se reproducen automáticamente al entrar a una escena ni se superponen entre sí. Reproducir el video pausa las voces; reproducir una voz pausa el video. El control superior permite activar o silenciar el sonido.
+Voices begin when you trigger them. They do not play automatically when entering a scene, nor do they overlap. Playing the video pauses the voices; playing a voice pauses the video. The top control lets you mute or unmute the sound.
 
-La partida se desarrolla en la pestaña actual: recargar la página comienza nuevamente desde el inicio.
+The playthrough runs in the current tab: reloading the page starts over from the beginning.
 
-## Contenido de la versión final
+## Final Version Contents
 
-- **63 pantallas:** 61 dentro de los recorridos, más inicio y créditos.
-- **10 decisiones principales, 20 opciones y 62 recorridos completos**, que conducen a **ocho finales**.
-- **22 escenas intermedias** para mostrar las consecuencias de las decisiones y **ocho pantallas temporales** que sitúan los días, semanas y meses de la historia.
-- **75 pensamientos y variantes de Annie**, con emociones y voz interior. El contenido responde a lo que descubrió o decidió en la partida.
-- **Cinemática inicial terminada e integrada:** MP4 de 1:56, 1920 × 1080, con narrador, Annie y su madre doblados con ElevenLabs.
-- Escenarios de NovaSphere y NorthBio, ambientes, efectos, música y **cuatro GIF**. Sorpresa N8, Hablando N10 y el rechazo del experimento en NorthBio se muestran en primer plano. Solo la animación de los finales de NovaSphere conserva su encuadre completo.
-- Instrucciones de inicio, controles manuales de audio, navegación con teclado y diseño adaptable.
+- **63 screens:** 61 within the playthroughs, plus start and credits.
+- **10 main decisions, 20 choices, and 62 complete paths**, leading to **eight endings**.
+- **22 intermediate scenes** to show the consequences of your decisions and **eight time-passage screens** that mark the days, weeks, and months of the story.
+- **75 thoughts and variations from Annie**, with emotions and inner voice. The content responds to what she discovered or decided in the playthrough.
+- **Finished and integrated opening cutscene:** 1:56 MP4, 1920 × 1080, with narrator, Annie, and her mother voiced with ElevenLabs.
+- NovaSphere and NorthBio backgrounds, ambient sounds, effects, music, and **four GIFs**. Surprise N8, Speaking N10, and the experiment rejection at NorthBio are shown in close-up. Only the animation for the NovaSphere endings retains its full framing.
+- Start instructions, manual audio controls, keyboard navigation, and responsive design.
 
-## Investigación y consecuencias
+## Investigation and Consequences
 
-La variable global `investigacion` acumula las pistas obtenidas en la partida. No alcanza con llegar al experimento: importa qué investigaste y qué pruebas conservaste.
+The global variable `investigacion` accumulates the clues obtained during the playthrough. Reaching the experiment is not enough: what you investigated and which evidence you kept matter.
 
-| Tramo | Investigación posible |
+| Segment | Possible investigation |
 | --- | --- |
-| NovaSphere | Hasta 70 puntos |
-| NorthBio | Hasta 30 puntos adicionales |
-| Recorrido conectado entre ambas empresas | Hasta 100 puntos |
+| NovaSphere | Up to 70 points |
+| NorthBio | Up to 30 additional points |
+| Connected path between both companies | Up to 100 points |
 
-Comenzar directamente por NorthBio permite completar la historia, pero su tramo aporta como máximo 30 puntos. Para intentar alcanzar 100, empezá por NovaSphere y seguí la investigación hasta la segunda empresa. Los puntos se reinician al comenzar otra partida.
+Starting directly at NorthBio allows you to complete the story, but its segment contributes at most 30 points. To try to reach 100, start with NovaSphere and follow the investigation to the second company. Points reset when starting another playthrough.
 
-En NorthBio, aceptar o rechazar la prueba se combina con tres rangos de investigación: **menos de 50**, **de 50 a 99** y **100**. Eso produce seis desenlaces distintos. Los otros dos finales cierran recorridos de NovaSphere. También se conservan variables como `pruebasGuardadas`, `empresaElegida`, `decisionExperimento` y los estados de cada pista.
+At NorthBio, accepting or rejecting the trial is combined with three investigation ranges: **under 50**, **50 to 99**, and **100**. This produces six distinct endings. The other two endings close NovaSphere paths. Variables such as `pruebasGuardadas`, `empresaElegida`, `decisionExperimento`, and the states of each clue are also preserved.
 
-## Abrir el proyecto localmente
+## Opening the Project Locally
 
-No requiere instalación de paquetes, compilación, base de datos externa ni claves de API.
+No package installation, compilation, external database, or API keys are required.
 
-### VS Code y Live Server
+### VS Code and Live Server
 
-1. Descargá o cloná el repositorio y abrí la carpeta que contiene `index.html`.
-2. Con la extensión **Live Server** instalada, hacé clic derecho en `index.html`.
-3. Elegí **Open with Live Server**.
+1. Download or clone the repository and open the folder containing `index.html`.
+2. With the **Live Server** extension installed, right-click on `index.html`.
+3. Select **Open with Live Server**.
 
-## Organización del proyecto
+## Project Structure
 
-| Ubicación | Contenido |
+| Location | Contents |
 | --- | --- |
-| `index.html` | Documento principal, cabecera, pantalla y pie |
-| `css/style.css` | Identidad visual, panel narrativo, primeros planos y adaptación a pantalla |
-| `js/app.js` | Renderizado, eventos, decisiones, variables, intermedias y navegación |
-| `js/audio.js` | Ambientes, efectos, voces manuales y coordinación con el video |
-| `js/db/escenas.js` | Textos, instrucciones, opciones y recursos de las escenas |
-| `js/db/pensamientos.js` | Emociones, pensamientos, variantes y audios de Annie |
-| `assets/img/` | Escenarios, personajes e imágenes intermedias |
-| `assets/animaciones/` | Cinemática MP4, animaciones GIF y fuentes FLA |
-| `assets/sonido/` | Narraciones, ambientes, música, efectos y CSV de referencia |
-| `sprints/` | Entregas anteriores, storyboard y árbol de decisiones |
+| `index.html` | Main document, header, screen, and footer |
+| `css/style.css` | Visual identity, narrative panel, close-ups, and responsive layout |
+| `js/app.js` | Rendering, events, decisions, variables, intermediate scenes, and navigation |
+| `js/audio.js` | Ambient sounds, effects, manual voices, and video coordination |
+| `js/db/escenas.js` | Scene texts, instructions, choices, and assets |
+| `js/db/pensamientos.js` | Annie's emotions, thoughts, variations, and audio files |
+| `assets/img/` | Backgrounds, characters, and intermediate images |
+| `assets/animaciones/` | MP4 cutscene, GIF animations, and FLA source files |
+| `assets/sonido/` | Narrations, ambient sounds, music, effects, and reference CSV |
+| `sprints/` | Previous deliveries, storyboard, and decision tree |
 
-Se conserva la estructura simple del proyecto: HTML, CSS y módulos JavaScript, con datos separados en `js/db`, renderizado mediante `innerHTML` y eventos mediante `addEventListener`.
+The simple structure of the project is preserved: HTML, CSS, and JavaScript modules, with data separated in `js/db`, rendering via `innerHTML`, and events via `addEventListener`.
 
-## Cinemática y recursos sonoros
+## Cutscene and Audio Assets
 
-La introducción utiliza `assets/animaciones/AURORA_Introduccion.mp4`, configurado en el campo `cinematica` de la escena `introduccion`. El video tiene controles propios y se reproduce a elección del jugador.
+The introduction uses `assets/animaciones/AURORA_Introduccion.mp4`, configured in the `cinematica` field of the `introduccion` scene. The video has its own controls and plays at the player's choice.
 
-| Voz | Intérprete generado con ElevenLabs |
+| Voice | Performer generated with ElevenLabs |
 | --- | --- |
-| Narrador | Brian C. — Professional Latin Narrator |
+| Narrator | Brian C. — Professional Latin Narrator |
 | Annie | Natalia — Versatile |
-| Madre de Annie, en la cinemática | Regina — Meditative, Expressive, Soft |
+| Annie's mother, in the cutscene | Regina — Meditative, Expressive, Soft |
 
-Los MP3 y el MP4 están incluidos en `assets`. **Para jugar no hace falta una cuenta de ElevenLabs, una clave de API ni generar audio en tiempo real.**
+The MP3s and MP4 are included in `assets`. **No ElevenLabs account, API key, or real-time audio generation is required to play.**
 
-Los GIF se cargan como imágenes animadas y mantienen su reproducción y transparencia. Los primeros planos se realizan con CSS en Sorpresa N8, Hablando N10 y el rechazo del experimento en NorthBio; no modifican los archivos originales. La animación de los finales de NovaSphere mantiene su encuadre completo.
+GIFs are loaded as animated images and retain their playback and transparency. Close-ups are handled with CSS in Surprise N8, Speaking N10, and the experiment rejection at NorthBio; they do not modify the original files. The animation for the NovaSphere endings retains its full framing.
 
-## Sprints, verificación y playtesting
+## Sprints, Verification, and Playtesting
 
-El registro de archivos y cambios llevados a cabo a lo largo de todo el proyecto (documentación y producción técnica) se encuentran accesibles en la carpeta `sprints`, PDFs de últimas iteraciones más el mapa de decisiones y el storyboard de la cinemática inicial.
+The record of files and changes carried out throughout the entire project (documentation and technical production) is accessible in the `sprints` folder, along with PDFs from recent iterations, the decision map, and the opening cutscene storyboard.
 
-## Equipo y créditos
+## Team and Credits
 
-Proyecto final de FSD y Producción Multimedial · Colegio Del Carmen · 4.º Bachiller en Informática · 2026.
+Final project for FSD and Multimedia Production · Colegio Del Carmen · 4th Year High School in Computer Science · 2026.
 
-- **Valentino Carribale:** producción multimedia, documentación y coordinación.
-- **Agustín Bianchi:** programación y lógica.
-- **Agustín Perriello:** diseño visual y producción multimedia.
-- **Tomás Barcudi:** diseño visual y producción multimedia.
+- **Valentino Carribale:** multimedia production, documentation, and coordination.
+- **Agustín Bianchi:** programming and logic.
+- **Agustín Perriello:** visual design and multimedia production.
+- **Tomás Barcudi:** visual design and multimedia production.
 
-Voces generadas con **[ElevenLabs](https://elevenlabs.io/)**. Se conserva la atribución de las grabaciones generadas con la prueba gratuita para uso no comercial.
+Voices generated with **[ElevenLabs](https://elevenlabs.io/)**. Attribution for the recordings generated with the free trial for non-commercial use is preserved.
 
-Música: **Sad Trio**, Kevin MacLeod ([incompetech.com](https://incompetech.com/)), licencia **Creative Commons Attribution 4.0**.
+Music: **Sad Trio**, Kevin MacLeod ([incompetech.com](https://incompetech.com/)), **Creative Commons Attribution 4.0** license.

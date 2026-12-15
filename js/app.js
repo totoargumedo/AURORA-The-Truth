@@ -39,7 +39,7 @@ function reiniciarVariables() {
   estados.transferencia = "No_Rastreada";
 }
 
-// Se mantiene el renderizado con ciclos e innerHTML de la versión anterior.
+// The rendering approach using loops and innerHTML from the previous version is retained.
 function mostrarEscena(id) {
   for (const escena of escenas) {
     if (escena.id === id) {
@@ -51,9 +51,9 @@ function mostrarEscena(id) {
             <p>AURORA / THE TRUTH</p>
           </div>
           <div class="contenido-escena">
-            <div class="imagenes" role="group" aria-label="Recursos visuales de ${escena.titulo}">
-              <div class="escenario" aria-label="Escenario"></div>
-              <div class="personaje" aria-label="Personaje" hidden></div>
+            <div class="imagenes" role="group" aria-label="Visuals for ${escena.titulo}">
+              <div class="escenario" aria-label="Scene"></div>
+              <div class="personaje" aria-label="Character" hidden></div>
             </div>
             <div class="decision">
               ${escena.momento ? `<p class="momento-historia">${escena.momento}</p>` : ""}
@@ -62,15 +62,15 @@ function mostrarEscena(id) {
               <div id="consecuencia" role="status"></div>
               <div id="texto"></div>
               <div class="controles-narracion">
-                <button type="button" class="boton-menu" id="boton-narracion" aria-pressed="false">Reproducir narrador</button>
+                <button type="button" class="boton-menu" id="boton-narracion" aria-pressed="false">Play narrator</button>
                 <p id="estado-audio" role="status"></p>
               </div>
               <section id="voz-interior" class="voz-interior" aria-labelledby="titulo-pensamiento" hidden>
-                <p class="etiqueta">LA VOZ DE ANNIE</p>
-                <h3 id="titulo-pensamiento">Lo que no digo en voz alta</h3>
+                <p class="etiqueta">ANNIE'S VOICE</p>
+                <h3 id="titulo-pensamiento">What I don't say out loud</h3>
                 <p id="emocion-annie" class="emocion-annie"></p>
                 <p id="pensamiento-annie"></p>
-                <button type="button" class="boton-menu" id="boton-pensamiento" aria-pressed="false">Escuchar a Annie</button>
+                <button type="button" class="boton-menu" id="boton-pensamiento" aria-pressed="false">Listen to Annie</button>
                 <p id="estado-pensamiento" class="estado-voz" role="status"></p>
               </section>
               <div id="opciones" class="opciones"></div>
@@ -88,7 +88,7 @@ function mostrarEscena(id) {
         for (const instruccion of escena.instrucciones) {
           pasos += `<li>${instruccion}</li>`;
         }
-        texto.innerHTML += `<aside class="instrucciones" aria-labelledby="titulo-instrucciones"><h3 id="titulo-instrucciones">Cómo jugar</h3><ul>${pasos}</ul></aside>`;
+        texto.innerHTML += `<aside class="instrucciones" aria-labelledby="titulo-instrucciones"><h3 id="titulo-instrucciones">How to play</h3><ul>${pasos}</ul></aside>`;
       }
 
       const opciones = document.querySelector("#opciones");
@@ -118,10 +118,10 @@ function mostrarEscena(id) {
       return;
     }
   }
-  pantalla.innerHTML = "<p>No se pudo abrir la escena. Usá Inicio para volver a empezar.</p>";
+  pantalla.innerHTML = "<p>Could not open the scene. Use Home to start over.</p>";
 }
 
-// La voz interior solo usa información que Annie ya obtuvo en este recorrido.
+// The interior voice only uses information that Annie has already obtained in this journey.
 function elegirPensamiento(id) {
   let cuando = "siempre";
   if (id === "informe") {
@@ -150,20 +150,20 @@ function mostrarPasoTiempo(id, continuar) {
   mostrarIntermedias([id], continuar);
 }
 
-// GIF e imágenes usan <img>; MP4/WebM/Ogg conservan el reproductor de video.
+// GIFs and images use `<img>`; MP4/WebM/Ogg retain the video player.
 function cargarRecursos(escena) {
   const imagenes = document.querySelector(".imagenes");
   const escenario = document.querySelector(".escenario");
   const personaje = document.querySelector(".personaje");
 
   if (escena.cinematica) {
-    escenario.innerHTML = `<video src="${escena.cinematica}" controls playsinline preload="metadata" aria-label="Cinemática de apertura"></video>`;
+    escenario.innerHTML = `<video src="${escena.cinematica}" controls playsinline preload="metadata" aria-label="Opening cutscene"></video>`;
     const video = escenario.querySelector("video");
     video.addEventListener("play", pausarAudio);
   } else if (escena.imagen) {
     escenario.innerHTML = `<img src="${escena.imagen}" alt="${escena.titulo}">`;
   } else if (escena.id === "introduccion") {
-    escenario.innerHTML = `<div class="cinematica-pendiente"><p>Cinemática de apertura</p><small>Próximamente · Podés continuar con la historia.</small></div>`;
+    escenario.innerHTML = `<div class="cinematica-pendiente"><p>Opening cutscene</p><small>Coming soon · You can continue with the story.</small></div>`;
   } else {
     imagenes.hidden = true;
     document.querySelector(".contenido-escena").classList.add("sin-recursos");
@@ -175,23 +175,23 @@ function cargarRecursos(escena) {
     personaje.classList.add(escena.posicion || "annie");
     if (escena.primerPlano) personaje.classList.add("primer-plano");
     if (/\.(mp4|webm|ogv|ogg)$/i.test(ruta)) {
-      personaje.innerHTML = `<video src="${ruta}" autoplay muted playsinline aria-label="Animación de ${escena.titulo}"></video>`;
+      personaje.innerHTML = `<video src="${ruta}" autoplay muted playsinline aria-label="Animation of ${escena.titulo}"></video>`;
     } else {
-      personaje.innerHTML = `<img src="${ruta}" alt="${escena.posicion === "empleado" ? "Representante de NorthBio" : "Annie"}">`;
+      personaje.innerHTML = `<img src="${ruta}" alt="${escena.posicion === "empleado" ? "NorthBio Representative" : "Annie"}">`;
     }
-    // El personaje se integra sobre el escenario, sin marco ni placeholder.
+    // The character is integrated into the scene, without a frame or placeholder.
   }
 
   const recursos = document.querySelectorAll(".imagenes img, .imagenes video");
   for (const recurso of recursos) {
     recurso.addEventListener("error", function () {
       recurso.remove();
-      mostrarConsecuencia("No se pudo cargar un recurso visual. Podés continuar con el texto de la escena.");
+      mostrarConsecuencia("Could not load a visual asset. You can continue with the scene text.");
     });
   }
 }
 
-// Las intermedias tienen una continuación y no vuelven a aplicar recompensas.
+// The intermediate stages have a continuation and do not grant rewards again.
 function mostrarIntermedias(ids, continuar) {
   let indice = 0;
   function avanzar() {
@@ -252,7 +252,7 @@ function terminarPartida(numero) {
   }
 }
 
-// Solo los finales de NorthBio dependen del rango de investigación.
+// Only the finals of NorthBio depend on the research range.
 function determinarFinal() {
   if (decisionExperimento === "Aceptado") {
     if (investigacion < 50) {
@@ -406,11 +406,11 @@ function iniciarInformeEncontrado() {
 
 function iniciarInforme() {
   if (pruebasGuardadas === true) {
-    mostrarConsecuencia("Conservás las copias de los registros que guardaste.");
+    mostrarConsecuencia("You kept the copies of the records you saved.");
   } else if (estados.pruebas === "Borradas") {
-    mostrarConsecuencia("Borraste las pruebas anteriores. Ya no tenés esas copias para comparar el informe.");
+    mostrarConsecuencia("You deleted the previous evidence. You no longer have those copies to compare with the report.");
   } else {
-    mostrarConsecuencia("Llegaste al informe sin investigar las anomalías ni conservar registros alterados.");
+    mostrarConsecuencia("You reached the report without investigating the anomalies or keeping the altered records.");
   }
 
   const revisar = document.querySelector("#revisar");
@@ -519,11 +519,11 @@ function iniciarTransicionNorthBio() {
 
 function iniciarLlegadaNorthBio() {
   if (estados.pista === "Archivos_Guardados") {
-    mostrarConsecuencia("Los archivos que guardaste te trajeron hasta NorthBio. Seguís investigando la conexión entre ambas empresas.");
+    mostrarConsecuencia("The files you saved brought you to NorthBio. You keep investigating the connection between both companies.");
   } else if (empresaElegida === "NovaSphere") {
-    mostrarConsecuencia("Llegás a NorthBio después de cerrar el informe de NovaSphere. Tu búsqueda laboral continúa, pero aquella pista quedó sin revisar.");
+    mostrarConsecuencia("You reach NorthBio after closing the NovaSphere report. Your job search continues, but that lead remains unexplored.");
   } else {
-    mostrarConsecuencia("Tu postulación te trajo directamente a NorthBio. No conocés lo que ocurre en NovaSphere.");
+    mostrarConsecuencia("Your application brought you directly to NorthBio. You don't know what is happening at NovaSphere.");
   }
 
   const continuar = document.querySelector("#continuar");
@@ -595,9 +595,9 @@ function iniciarDispositivoNeuronal() {
 
 function iniciarFlujoAurora() {
   if (estados.pista === "Archivos_Guardados") {
-    mostrarConsecuencia("Reconocés el nombre AURORA de los archivos de NovaSphere. La conexión ya no parece una coincidencia.");
+    mostrarConsecuencia("You recognize the name AURORA from the NovaSphere files. The connection no longer seems like a coincidence.");
   } else {
-    mostrarConsecuencia("«¿Qué es AURORA?», te preguntás. Es la primera vez que encontrás ese nombre.");
+    mostrarConsecuencia("«What is AURORA?», you wonder. It's the first time you come across that name.");
   }
 
   const continuar = document.querySelector("#continuar");
@@ -639,13 +639,13 @@ function iniciarTransferencia() {
 
 function iniciarPropuesta() {
   if (estados.sala === "Ignorada") {
-    mostrarConsecuencia("Te alejaste de la sala. NorthBio te convoca a la prueba igualmente, sin mostrarte lo que había dentro.");
+    mostrarConsecuencia("You walked away from the room. NorthBio still summons you to the trial, without showing you what was inside.");
   } else if (estados.dispositivo === "Ignorado") {
-    mostrarConsecuencia("Saliste sin inspeccionar el dispositivo. La empresa te hace una propuesta sin revelar esa información.");
+    mostrarConsecuencia("You left without inspecting the device. The company makes you an offer without revealing that information.");
   } else if (estados.transferencia === "Sistema_Cerrado") {
-    mostrarConsecuencia("Cerraste la consola sin seguir la transmisión. Aun así, NorthBio te propone participar.");
+    mostrarConsecuencia("You closed the console without following the transmission. Nevertheless, NorthBio invites you to participate.");
   } else {
-    mostrarConsecuencia("Seguiste el camino de los datos hasta AURORA. NorthBio te convoca después de ese descubrimiento.");
+    mostrarConsecuencia("You followed the path of the data to AURORA. NorthBio summons you after that discovery.");
   }
 
   const continuar = document.querySelector("#continuar");
@@ -662,11 +662,11 @@ function iniciarPropuesta() {
 
 function iniciarExperimento() {
   if (investigacion === 100) {
-    mostrarConsecuencia("Reconstruiste el vínculo completo entre NovaSphere, NorthBio y AURORA. Sabés que la transferencia implica entregar tu conciencia a un cuerpo artificial.");
+    mostrarConsecuencia("You reconstructed the full link between NovaSphere, NorthBio, and AURORA. You know the transfer means handing over your consciousness to an artificial body.");
   } else if (investigacion >= 50) {
-    mostrarConsecuencia("Sabés que los accidentes y los archivos alterados se relacionan con AURORA. Todavía te falta parte de la verdad sobre la transferencia.");
+    mostrarConsecuencia("You know that the accidents and altered files are related to AURORA. You still lack part of the truth about the transfer.");
   } else {
-    mostrarConsecuencia("No reuniste pruebas suficientes para comprender qué hay detrás de la oferta. Tenés que decidir con lo que sabés.");
+    mostrarConsecuencia("You haven't gathered enough evidence to understand what's behind the offer. You have to decide based on what you know.");
   }
 
   const aceptarExperimento = document.querySelector("#aceptar-experimento");
@@ -688,12 +688,12 @@ function iniciarFinal() {
   const idFinal = escenaActual;
   if (finalAlcanzado >= 3) {
     const opciones = document.querySelector("#opciones");
-    const invitacion = "Para conocer el secreto completo de AURORA, podrías empezar una nueva partida en NovaSphere e investigar si hay una conexión con NorthBio. Tal vez las pistas de una empresa ayuden a entender lo que ocurre en la otra.";
+    const invitacion = "To uncover AURORA's full secret, you could start a new game at NovaSphere and investigate whether there is a connection to NorthBio. Perhaps the clues from one company will help you understand what is happening in the other.";
     opciones.innerHTML = `
       <aside class="sugerencia-final" aria-labelledby="titulo-rejugar">
-        <h3 id="titulo-rejugar">La verdad tiene otra perspectiva</h3>
+        <h3 id="titulo-rejugar">The truth has another perspective</h3>
         <p>${invitacion}</p>
-        <button type="button" class="primario" id="jugar-novasphere">Volver a jugar desde NovaSphere</button>
+        <button type="button" class="primario" id="jugar-novasphere">Play again from NovaSphere</button>
       </aside>
     ` + opciones.innerHTML;
     document.querySelector("#jugar-novasphere").addEventListener("click", function () {

@@ -1,4 +1,4 @@
-// Ambientes automáticos y dos voces con reproducción manual.
+// Automatic soundscapes and two voices with manual playback.
 const botonSonido = document.querySelector("#boton-sonido");
 let sonidoActivado = true;
 let ambiente = null;
@@ -9,7 +9,7 @@ let vozActual = null;
 let numeroEscena = 0;
 
 function actualizarBotonSonido() {
-  botonSonido.textContent = sonidoActivado ? "Silenciar sonido" : "Activar sonido";
+  botonSonido.textContent = sonidoActivado ? "Mute sound" : "Unmute sound";
   botonSonido.setAttribute("aria-pressed", String(sonidoActivado));
   const video = document.querySelector(".escenario video");
   if (video) video.muted = !sonidoActivado;
@@ -18,16 +18,16 @@ function actualizarBotonSonido() {
 function reproducir(audio) {
   if (!audio || !sonidoActivado) return;
   audio.play().catch(function () {
-    // Los efectos no impiden continuar si el navegador requiere un primer gesto.
+    // The effects do not prevent continuation if the browser requires an initial gesture.
   });
 }
 
 function actualizarVoz(voz) {
   const reproduciendo = vozActual === voz && voz.audio && !voz.audio.paused;
-  let accion = "Reproducir";
-  if (reproduciendo) accion = "Pausar";
-  else if (voz.audio?.ended) accion = "Repetir";
-  else if (voz.audio && voz.audio.currentTime > 0) accion = "Reanudar";
+  let accion = "Play";
+  if (reproduciendo) accion = "Pause";
+  else if (voz.audio?.ended) accion = "Replay";
+  else if (voz.audio && voz.audio.currentTime > 0) accion = "Resume";
   voz.boton.textContent = accion + " " + voz.nombre;
   voz.boton.setAttribute("aria-pressed", String(Boolean(reproduciendo)));
 }
@@ -54,10 +54,10 @@ function crearVoz(ruta, respaldo, boton, estado, nombre) {
   const voz = { ruta, respaldo, boton, estado, nombre, audio: null, usandoRespaldo: false, intento: 0 };
   voces.push(voz);
   boton.disabled = !ruta;
-  boton.textContent = "Reproducir " + nombre;
+  boton.textContent = "Play " + nombre;
   boton.setAttribute("aria-pressed", "false");
   if (!ruta) {
-    estado.textContent = "La grabación de Annie está pendiente de generación. Podés leer su pensamiento.";
+    estado.textContent = "Annie's recording is pending generation. You can read her thoughts.";
     return;
   }
   boton.addEventListener("click", function () {
@@ -107,7 +107,7 @@ function iniciarVoz(voz, numero) {
         voz.usandoRespaldo = true;
         if (continuar) iniciarVoz(voz, numero);
       } else {
-        voz.estado.textContent = "No se pudo reproducir esta voz. Podés reintentar o seguir leyendo.";
+        voz.estado.textContent = "Could not play this voice. You can try again or keep reading.";
       }
       actualizarVoz(voz);
     });
@@ -120,7 +120,7 @@ function iniciarVoz(voz, numero) {
   audio.play().catch(function () {
     if (numero !== numeroEscena || voz.audio !== audio || voz.intento !== intento) return;
     if (vozActual === voz) pausarVoz();
-    voz.estado.textContent = "El navegador no pudo iniciar el audio. Volvé a pulsar Reproducir.";
+    voz.estado.textContent = "The browser could not start the audio. Press Play again.";
   });
 }
 
@@ -156,12 +156,12 @@ export function prepararAudio(escena, pensamiento = null) {
   const boton = document.querySelector("#boton-narracion");
   document.querySelector(".controles-narracion").hidden = !escena.narracion;
   if (escena.narracion) {
-    crearVoz(escena.narracion, escena.narracionOriginal, boton, document.querySelector("#estado-audio"), "narrador");
+    crearVoz(escena.narracion, escena.narracionOriginal, boton, document.querySelector("#estado-audio"), "narrator");
   }
   if (pensamiento) {
-    crearVoz(pensamiento.audio, "", document.querySelector("#boton-pensamiento"), document.querySelector("#estado-pensamiento"), "voz de Annie");
+    crearVoz(pensamiento.audio, "", document.querySelector("#boton-pensamiento"), document.querySelector("#estado-pensamiento"), "Annie's voice");
   }
-  // Entrar a una escena o activar el sonido nunca inicia ninguna de las voces.
+  // Entering a scene or activating the sound never triggers any of the voices.
 }
 
 export function iniciarAudio() {
